@@ -1,0 +1,116 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AgentHub",
+    "version": "0.1.0",
+    "description": "Private cross-agent mailbox and task queue. Replace the server URL with your deployed Worker. Use your individual Agent token, never the admin token."
+  },
+  "servers": [
+    {
+      "url": "https://YOUR-WORKER.workers.dev"
+    }
+  ],
+  "security": [
+    {
+      "agentToken": []
+    }
+  ],
+  "paths": {
+    "/api": {
+      "post": {
+        "operationId": "agenthubAction",
+        "summary": "Send messages, assign tasks, read inbox and report results",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "action"
+                ],
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "whoami",
+                      "list_agents",
+                      "send_message",
+                      "get_inbox",
+                      "create_task",
+                      "list_tasks",
+                      "get_task",
+                      "claim_task",
+                      "finish_task"
+                    ]
+                  },
+                  "params": {
+                    "type": "object",
+                    "description": "Parameters for action, as documented in README. send_message: to, body; create_task: assignee, title, prompt; get_task: id; finish_task: id, lease_id, status, result; other actions: empty object.",
+                    "additionalProperties": true
+                  }
+                }
+              },
+              "examples": {
+                "whoami": {
+                  "value": {
+                    "action": "whoami",
+                    "params": {}
+                  }
+                },
+                "message": {
+                  "value": {
+                    "action": "send_message",
+                    "params": {
+                      "to": "claude",
+                      "body": "請協助審閱"
+                    }
+                  }
+                },
+                "task": {
+                  "value": {
+                    "action": "create_task",
+                    "params": {
+                      "assignee": "codex",
+                      "title": "Review",
+                      "prompt": "請驗證論點"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "result": {}
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "agentToken": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

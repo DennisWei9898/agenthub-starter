@@ -1,0 +1,46 @@
+{
+  "name": "agenthub-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "setup": "node scripts/setup.mjs",
+    "worker": "node scripts/runner.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:integration": "node --test test/http.integration.mjs",
+    "lint": "eslint src scripts test",
+    "typecheck": "wrangler types --include-runtime=false && tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm test && npm run test:integration && wrangler deploy --dry-run",
+    "connect": "node scripts/connect.mjs",
+    "test:remote": "node test/remote.mjs",
+    "test:clients": "node test/discovery.mjs",
+    "pair": "node scripts/pair.mjs",
+    "auto:install": "node scripts/auto.mjs install",
+    "auto:status": "node scripts/auto.mjs status",
+    "auto:stop": "node scripts/auto.mjs stop",
+    "ask": "node scripts/ask.mjs",
+    "attach": "node scripts/attach.mjs",
+    "showcase:check": "wrangler deploy --dry-run -c showcase/wrangler.jsonc"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "1.5.0",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.37.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261217.1",
+    "@eslint/js": "10.0.1",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@types/node": "22.20.8",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "typescript": "5.9.3",
+    "wrangler": "4.176.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

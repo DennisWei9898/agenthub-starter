@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "allowJs": true, "checkJs": true, "noEmit": true, "skipLibCheck": true,
+    "module": "NodeNext", "target": "ES2022", "lib": ["ES2023"],
+    "types": ["@cloudflare/workers-types", "node"]
+  },
+  "include": ["src/**/*.js","src/**/*.d.ts","scripts/**/*.mjs","worker-configuration.d.ts"]
+}

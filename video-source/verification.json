@@ -1,0 +1,64 @@
+{
+  "black_frames": 0,
+  "blank_frames": 0,
+  "envelope_frames": 1296,
+  "transitions": [
+    {
+      "second": 6,
+      "observations": 23,
+      "advance_px_at_1080": 168.2,
+      "max_jump": 13.8
+    },
+    {
+      "second": 15,
+      "observations": 23,
+      "advance_px_at_1080": 168.0,
+      "max_jump": 13.9
+    },
+    {
+      "second": 24,
+      "observations": 23,
+      "advance_px_at_1080": 167.9,
+      "max_jump": 13.8
+    },
+    {
+      "second": 36,
+      "observations": 23,
+      "advance_px_at_1080": 168.0,
+      "max_jump": 13.9
+    },
+    {
+      "second": 45,
+      "observations": 23,
+      "advance_px_at_1080": 167.9,
+      "max_jump": 13.9
+    }
+  ],
+  "ocr_exact": [
+    "npm ci",
+    "npx wrangler login",
+    "npm run setup",
+    "node scripts/admin.mjs register codex",
+    "node scripts/admin.mjs register claude",
+    "codex login",
+    "claude auth login",
+    "npm run auto:install",
+    "npm run auto:status",
+    "npm run ask -- claude \"19+23\"",
+    "npm run ask -- codex \"19+23\""
+  ],
+  "duration_seconds": 54,
+  "frames": 1296,
+  "size_bytes": 3782368,
+  "stereo_lufs": -21.0,
+  "true_peak_dbfs": -8.6,
+  "captions": 18,
+  "shots": 6,
+  "full_decode": true,
+  "poster_exact": true,
+  "sha256": {
+    "agenthub-quickstart.mp4": "8f3823dcd0854eae6508cd9125e5129726e0ca717f3fc4b1a42a60dc86145d6d",
+    "poster.jpg": "90c7eccc7fccb6a97ccd0b18405b4bcf146d98d7e375c81e1dc76ef817c937d8",
+    "agenthub-quickstart.srt": "461b3db82ae14387d6eaf0d9382d9aebae9a698e4dc6a8e8cfa7a33a99310029"
+  }
+}

@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AgentHub｜Mac 雙向派工手冊</title>
+<style>
+:root{
+    --bg:#FAF9F5;          /* 中立米白 */
+    --bg-warm:#F3ECE0;     /* 溫暖底 */
+    --card:#FFFDF8;        /* 卡片白 */
+    --orange:#D97757;      /* Claude 橘 */
+    --orange-deep:#BE5C39; /* 深橘 */
+    --orange-soft:#F8E6DA; /* 淺橘底 */
+    --orange-tint:#FBEFE7;
+    --ink:#26241F;         /* 主文字 */
+    --ink-soft:#4C483F;    /* 次文字 */
+    --muted:#8B857A;       /* 淡文字 */
+    --line:#E7DECF;        /* 分隔線 */
+    --line-strong:#DBCFB9;
+    --green:#5E8B6A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{background:#d9d3c7;font-family:"PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif;color:var(--ink);line-height:1.62;font-size:14px}
+  .serif{font-family:"Georgia","Times New Roman","Songti TC",serif}
+
+  /* A4 page */
+  .page{width:210mm;height:297mm;background:var(--bg);margin:0 auto;position:relative;overflow:hidden;padding:19mm 18mm 16mm;display:flex;flex-direction:column}
+  @media screen{ .page{margin:14px auto;box-shadow:0 8px 34px rgba(0,0,0,.18)} }
+  @media print{ @page{size:A4;margin:0} body{background:#fff} .page{margin:0;box-shadow:none;page-break-after:always} .page:last-child{page-break-after:auto} }
+
+  /* shared */
+  .kicker{font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--orange-deep);font-weight:700}
+  .pg-foot{position:absolute;left:18mm;right:18mm;bottom:9mm;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:7px;letter-spacing:.02em}
+  .pg-foot b{color:var(--orange-deep);font-weight:700}
+  h2.title{font-size:30px;line-height:1.18;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+  h2.title .em{color:var(--orange-deep)}
+  p.lead{font-size:15px;color:var(--ink-soft);line-height:1.75}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--orange-soft);color:var(--orange-deep);font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:999px;letter-spacing:.02em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .card.warm{background:var(--bg-warm);border-color:var(--line-strong)}
+  .card.tint{background:var(--orange-tint);border-color:#F0D8C8}
+  .tag{display:inline-block;background:var(--ink);color:#F6EFE1;font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:6px;letter-spacing:.05em}
+  code.inline{font-family:"SF Mono","Menlo",monospace;font-size:12px;background:#efe7d7;color:var(--orange-deep);padding:1.5px 7px;border-radius:6px;border:1px solid #e4d8c2;white-space:nowrap}
+body{font-family:Arial,"PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif;text-rendering:auto}
+html,body{background:var(--bg);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-size:18px;line-height:1.55;font-variant-numeric:tabular-nums}
+.page{padding:14mm 16mm 19mm;gap:16px;break-inside:avoid}
+.page>*{flex-shrink:0}
+@media screen{.page{margin:1.2rem auto;box-shadow:0 4px 18px #26241f15}}
+@media print{.page{margin:0;box-shadow:none;break-after:page}.page:last-child{break-after:auto}}
+.pg-foot{left:16mm;right:16mm;bottom:8mm;font-size:13px;color:var(--ink-soft);letter-spacing:.02em;padding-top:8px}
+.pg-foot b{font-size:14px;letter-spacing:.08em;color:var(--ink)}
+p.lead{font-size:19px;line-height:1.54;color:var(--ink);margin-top:10px}
+h2.title,h1,h3{font-weight:760;letter-spacing:-.02em;text-wrap:balance}
+h2.title{font-size:36px;line-height:1.26}h3{font-size:21px;line-height:1.35;margin-bottom:8px}
+b{font-weight:720}strong{font-weight:750}code,.term,kbd{font-family:Menlo,Monaco,monospace;font-variant-ligatures:none}
+code{font-size:.95em;white-space:nowrap}kbd{display:inline-block;font-size:16px;line-height:1.35;padding:2px 9px;border:1px solid var(--line-strong);border-bottom-width:3px;border-radius:7px;background:var(--card);color:var(--ink)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top .name{font-size:16px;letter-spacing:.02em;display:flex;align-items:center;gap:8px;font-weight:740}
+.mark{display:inline-flex;gap:3px;align-items:center;height:26px}
+.mark i{display:block;width:8px;height:15px;border-radius:4px;background:var(--orange)}
+.mark i:nth-child(2){height:24px;background:var(--orange-deep)}
+.mark i:last-child{background:var(--green)}
+.step{font-size:15px;letter-spacing:.08em;font-weight:700}
+.tracks{display:flex;gap:4px}.tracks i{display:block;width:23px;height:5px;background:var(--line);border-radius:3px}.tracks .on{background:var(--orange-deep)}
+header{border-top:1px solid var(--line-strong);padding-top:18px}
+.main{display:flex;flex-direction:column;justify-content:space-evenly;gap:14px;flex:1 0 auto}
+.main>*{flex:0 0 auto}
+.card{padding:17px 20px;border:1px solid var(--line);background:var(--card);border-radius:16px}
+.card>p+p,.card>div+p,.card>p+div,.card>figure+p{margin-top:10px}
+.note{color:var(--ink-soft);font-size:16px;line-height:1.56}
+.warn,.ok{border-left:5px solid var(--orange-deep);padding:13px 17px;background:var(--orange-soft);border-radius:0 12px 12px 0}
+.ok{background:var(--bg-warm);border-color:var(--green)}
+.warn b,.ok b{font-weight:780}
+.win{overflow:hidden;background:var(--card);border:1px solid var(--line-strong);border-radius:12px;margin:11px 0}
+.win-bar{background:var(--bg-warm);display:flex;align-items:center;padding:8px 14px;gap:5px;color:var(--ink-soft);font-size:14px;font-weight:620}
+.win-bar i{width:9px;height:9px;background:var(--orange);display:block;border-radius:50%}.win-bar i:nth-child(2){background:var(--line-strong)}.win-bar i:nth-child(3){background:var(--green)}
+.win-bar span{margin-left:7px}.win-bar em{margin-left:auto;font-size:13px;letter-spacing:.05em;font-weight:550;font-style:normal}
+.term{background:var(--ink);color:var(--card);font-size:18px;line-height:1.68;padding:10px 16px;white-space:pre;font-variant-ligatures:none}
+.out{color:var(--orange-soft);font-size:17px}
+.cmd{display:block;background:var(--ink);color:var(--card);font-size:18px;line-height:1.76;padding:11px 17px;border-radius:10px;margin:10px 0;white-space:pre}
+.line{display:flex;align-items:center;justify-content:space-between;gap:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tight{margin:0}.row{display:grid;grid-template-columns:9em 1fr;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:none;padding-bottom:0}.row b{font-weight:720}
+.rail{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);padding:14px 17px;border-radius:14px}
+.rail .num{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--orange-soft);color:var(--ink);font-weight:750;font-size:21px}
+.rail h3{margin:0 0 3px}.rail>strong{font-size:17px;color:var(--ink-soft)}
+.flow{display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;align-items:center;gap:8px;margin:18px 0}
+.node{background:var(--card);padding:18px 6px;border-radius:16px;border:1px solid var(--line);text-align:center}
+.node b{display:block;font-size:19px}.node.middle{background:var(--orange-soft);border:1px solid var(--orange)}
+.node small{display:block;margin-top:4px;font-size:15px}
+.bridge{display:flex;align-items:center;flex-direction:column;line-height:1.15;font-size:25px;font-weight:700;color:var(--orange-deep)}
+.bridge i{font-style:normal;color:var(--green)}
+.cover{background:linear-gradient(167deg,var(--bg) 0% 34%,var(--bg-warm) 34% 62%,var(--bg) 62% 100%)}
+.cover h1{font-size:49px;line-height:1.29;margin:5px 0}
+.focus{color:var(--orange-deep)}
+.cover .main{gap:14px;justify-content:space-evenly}
+.cover .lead{max-width:620px;font-size:20px}
+.caption{font-size:14px;color:var(--ink-soft);font-weight:550}
+.fake{background:var(--card);padding:15px 19px;display:flex;align-items:center;justify-content:space-between;gap:9px}
+.pill{font-size:16px;font-weight:700;padding:5px 13px;background:var(--ink);border-radius:8px;color:var(--card)}
+.github{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-top:8px}
+.github{background:var(--bg-warm);padding:8px 13px;border-radius:10px;gap:11px;justify-content:flex-start}
+.github .pick{background:var(--green);color:var(--card);font-size:17px;font-weight:750;padding:5px 14px;border-radius:7px}
+.github .zip{background:var(--card);border:1px solid var(--line-strong);padding:4px 14px;border-radius:7px;font-weight:700}
+.github .caption{margin-left:auto;font-weight:650}
+.console{display:grid;grid-template-columns:1fr 1fr;align-items:center}.console span{display:block}
+.version{display:grid;grid-template-columns:1fr 1.4fr;gap:5px}
+.stop{margin-top:5px}
+.badge{display:inline-block;border:1px solid var(--line-strong);background:var(--bg-warm);padding:4px 9px;border-radius:7px;font-size:14px;letter-spacing:.01em;color:var(--ink)}
+
+.page:not(.cover){font-size:17px;line-height:1.46;gap:11px}
+.page:not(.cover) header{padding-top:13px}
+.page:not(.cover) p.lead{font-size:18px;line-height:1.45;margin-top:8px}
+.page:not(.cover) .main{gap:11px}
+.page:not(.cover) .card{padding:13px 18px}
+.page:not(.cover) .card h3{font-size:20.5px;margin-bottom:6px}
+.page:not(.cover) .card>p+p,.page:not(.cover) .card>div+p,.page:not(.cover) .card>p+div,.page:not(.cover) .card>figure+p{margin-top:7px}
+.page:not(.cover) .row{padding:7px 0}
+.page:nth-of-type(6) .row{grid-template-columns:10.7em 1fr}
+.page:not(.cover) .row:last-child{padding-bottom:0}
+.page:not(.cover) .term,.page:not(.cover) .cmd{padding:9px 16px;line-height:1.53}
+.page:not(.cover) .win{margin:9px 0}
+.page:not(.cover) .win-bar{padding:6px 13px}
+.page:not(.cover) .fake{padding:11px 18px}
+.page:not(.cover) .note{line-height:1.45}
+.page:not(.cover) .version{gap:2px}
+.page:not(.cover) .ok,.page:not(.cover) .warn{padding:12px 16px}
+
+@media screen{
+ .page{height:auto;min-height:297mm}
+ .page>.main{padding-bottom:8px}
+}
+@media screen and (max-width:795px){
+ .page{width:100%;min-height:0;padding:22px 16px 55px}
+ .cover h1{font-size:clamp(1.65rem,6vw,2.7rem)}
+ h2.title{font-size:clamp(1.45rem,5vw,2rem)}
+ .top .name,.step{font-size:14px}.tracks{display:none}
+ .page .main,.card,.win{min-width:0}
+ .page:not(.cover) .term,.page:not(.cover) .cmd{font-size:clamp(11px,2.9vw,17px);padding:10px;overflow-x:auto}
+ .out{font-size:inherit}.version{gap:0}.page:not(.cover) .card{padding:14px}
+ .win-bar em{font-size:11px}.win-bar i{display:none}.win-bar span{margin:0}
+ .github{flex-wrap:wrap}.github .pick,.github .zip{font-size:15px;padding:4px 9px}
+ .page .row,.page:nth-of-type(6) .row{grid-template-columns:1fr;gap:3px}
+ .page .flow{grid-template-columns:1fr 19px 1fr 19px 1fr;gap:4px}
+ .node{padding:9px 2px}.node b{font-size:14px}.node small{font-size:11px}
+ .rail{grid-template-columns:1fr auto}.rail .num{display:none}
+ .rail>strong{font-size:14px}.rail h3{font-size:18px}
+ .cover p.lead,.page:not(.cover) p.lead{font-size:17px}
+ .pg-foot{left:16px;right:16px;bottom:14px}
+ .fake,.line{flex-wrap:wrap}.page:not(.cover) .fake{padding:10px 12px}
+ .page code{white-space:normal;overflow-wrap:anywhere}.bridge{font-size:16px}
+}
+
+@media screen and (max-width:365px){.page{padding-left:10px;padding-right:10px}.page:not(.cover) .card{padding:10px}.page:not(.cover) .term{padding:9px 6px}}
+</style>
+</head><body>
+<section class="page cover">
+<div class="top"><span class="name"><span class="mark"><i></i><i></i><i></i></span> AgentHub　/　Mac</span><span class="step">新手指南</span></div>
+
+<div class="main">
+
+<div><h1>讓 Codex 和 Claude Code<br><span class="focus">自動接單、回傳答案</span></h1>
+<p class="lead">跟著做完六步，您就能用任一方的身分派題，讓另一個助手自動作答，無須每次手動啟動程式。</p></div>
+<div>
+<div class="flow">
+<div class="node"><b>Codex</b><small>在您的 Mac</small></div>
+<span class="bridge">⟶<i>⟵</i></span>
+<div class="node middle"><b>AgentHub</b><small>在 Cloudflare</small></div>
+<span class="bridge">⟶<i>⟵</i></span>
+<div class="node"><b>Claude Code</b><small>在您的 Mac</small></div>
+</div>
+<p>AgentHub 像一個私人收發室。它保管題目和回覆，Mac 上的背景程式負責取件、請助手作答，再把答案送回來。</p>
+</div>
+<div style="display:grid;gap:10px"><div class="rail"><span class="num">1</span><div><h3>先準備工具和專案</h3><p class="note">下載、解壓縮，讓終端機找到正確的資料夾。</p></div><strong>第 2–3 頁</strong></div><div class="rail"><span class="num">2</span><div><h3>建立中樞，登入兩個助手</h3><p class="note">第一次才建中樞，每個助手用自己的身分。</p></div><strong>第 4–5 頁</strong></div><div class="rail"><span class="num">3</span><div><h3>開啟自動接單，來回各試一次</h3><p class="note">兩邊都算出 19 + 23 = 42，就通過這次測試。</p></div><strong>第 6–7 頁</strong></div></div>
+<div class="warn"><b>已經部署過？請保留原專案，不要重跑 setup。</b><br>照第 3 頁進入原資料夾。已完成註冊及登入，可直接看第 6 頁。若要查錯或停止服務，請翻第 8 頁。</div>
+</div>
+<footer class="pg-foot"><span>AgentHub　·　Mac 雙向派工手冊</span><b>01 / 08</b></footer>
+</section>
+
+<section class="page">
+<div class="top"><span class="name"><span class="mark"><i></i><i></i><i></i></span> AgentHub　/　Mac</span><span class="tracks"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span class="step">第 1 步　／　事前準備</span></div>
+<header><h2 class="title">這台 Mac 上的工具齊了嗎？</h2><p class="lead">先準備可部署 Workers 的 Cloudflare 帳號，以及能使用 Codex 和 Claude Code 的帳號。Workers 是放置私人中樞的雲端服務。</p></header>
+<div class="main">
+
+<div class="card"><h3>開啟終端機</h3>
+<p>按 <kbd>Command</kbd> ＋ <kbd>空白鍵</kbd>，搜尋「終端機」，選取後按 <kbd>Return</kbd>。終端機是輸入指令的視窗，這本手冊會一直用到它。</p>
+<figure class="win"><div class="win-bar"><i></i><i></i><i></i><span>Spotlight</span><em>介面示意</em></div><div class="fake"><b>終端機</b><span class="pill">Return 開啟</span></div></figure>
+<p class="note">每次只貼一行，按 Return 執行。等到可以再次輸入，才貼下一行。</p></div>
+<div class="card"><h3>逐行檢查下列工具</h3>
+<p>照左欄輸入。若右邊顯示版本號碼，表示已找到這項工具。</p>
+<figure class="win"><div class="win-bar"><i></i><i></i><i></i><span>指令與輸出對照</span><em>實測輸出節錄</em></div><div class="term version"><span>node --version</span><span class="out">v25.8.2</span><span>npm --version</span><span class="out">11.11.1</span><span>codex --version</span><span class="out">codex-cli 0.147.0</span><span>claude --version</span><span class="out">2.1.336 (Claude Code)</span></div></figure>
+<p class="note">您的版本號可以不同。Node.js 需要 22 版以上。npm 會幫專案安裝所需的套件。CLI 指能在終端機直接使用的版本。</p></div>
+<div class="card warm"><h3>若看到 <code>command not found</code></h3>
+<p>依下方官方說明安裝缺少的工具，再重開終端機查版本。</p>
+<div class="row"><b>Node.js、npm</b><span>Node.js 官方下載頁，選 LTS 長期支援版。</span></div>
+<div class="row"><b>Codex</b><span>OpenAI 的 Codex CLI 安裝說明。</span></div>
+<div class="row"><b>Claude Code</b><span>Anthropic 的 Claude Code 快速入門。</span></div>
+</div>
+</div>
+<footer class="pg-foot"><span>AgentHub　·　Mac 雙向派工手冊</span><b>02 / 08</b></footer>
+</section>
+
+<section class="page">
+<div class="top"><span class="name"><span class="mark"><i></i><i></i><i></i></span> AgentHub　/　Mac</span><span class="tracks"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="step">第 2 步　／　下載與安裝</span></div>
+<header><h2 class="title">進入正確的專案資料夾</h2><p class="lead">到 GitHub 搜尋 <code>agenthub-starter</code>。若您已部署，請保留原專案，從下方「把資料夾拖進終端機」開始。</p></header>
+<div class="main">
+
+<div class="card"><h3>先下載，再解壓縮</h3>
+<p>找介紹「Cloudflare 私人 AI Agent 通訊中樞」且支援 Codex 和 Claude Code 互派任務的專案。按檔案清單上方的 <b>Code</b>，選 <b>Download ZIP</b>。</p>
+<div class="github"><span class="pick">Code ▾</span><b>→</b><span class="zip">Download ZIP</span><span class="caption">GitHub 選單 · 介面示意</span></div>
+<p>到 Finder 的「下載項目」，連按兩下 ZIP 檔解壓縮。若已經看到解壓後的資料夾，直接使用它。</p></div>
+<div class="card"><h3>把資料夾拖進終端機</h3>
+<p>先輸入 <code>cd</code>，按一次空白鍵，把解壓後的<b>整個資料夾</b>拖進終端機，再按 Return。這樣可自動填入您電腦上的實際位置。</p>
+<figure class="win"><div class="win-bar"><i></i><i></i><i></i><span>終端機</span><em>介面示意</em></div><div class="fake"><code>cd&nbsp; ▏</code><span>←　拖進資料夾後按 Return</span></div></figure>
+<p>接著貼下方第一行。看到兩個檔名，代表位置正確。</p>
+<figure class="win"><div class="win-bar"><i></i><i></i><i></i><span>終端機</span><em>實測輸出節錄</em></div><div class="term">ls package.json scripts/ask.mjs
+<span class="out">package.json     scripts/ask.mjs</span></div></figure></div>
+<div class="card warm"><h3>安裝專案套件</h3><p>首次安裝請執行這行。用原專案且已安裝套件的人可跳過。</p>
+<code class="cmd">npm ci</code>
+<p class="note">看到 <code>added … packages</code>，且沒有 <code>npm error</code>，即可繼續。找不到檔案時，請確認拖進的是包含那兩個檔案的資料夾。</p></div>
+
+</div>
+<footer class="pg-foot"><span>AgentHub　·　Mac 雙向派工手冊</span><b>03 / 08</b></footer>
+</section>
+
+<section class="page">
+<div class="top"><span class="name"><span class="mark"><i></i><i></i><i></i></span> AgentHub　/　Mac</span><span class="tracks"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="step">第 3 步　／　建立私人中樞</span></div>
+<header><h2 class="title">第一次才建立 Cloudflare 中樞</h2><p class="lead">請繼續使用剛才的終端機。這一步會在您選定的 Cloudflare 帳號下建立雲端服務。</p></header>
+<div class="main">
+
+<div class="warn"><b>已有部署請直接翻第 5 頁。</b><br>若原資料夾不見了，請先找回原設定與金鑰。重新執行 setup 可能另建一個中樞，無法接回原任務。</div>
+<div class="card"><h3>先登入 Cloudflare</h3>
+<p>在終端機輸入下行。Wrangler 是 Cloudflare 的部署工具。</p>
+<code class="cmd">npx wrangler login</code>
+<p>瀏覽器會開啟登入頁。確認您要使用的帳號和授權內容後，往下找到 <b>Allow</b> 並按下。畫面文字可能因語言而異。</p>
+<figure class="win"><div class="win-bar"><i></i><i></i><i></i><span>Cloudflare 授權</span><em>介面示意</em></div><div class="fake"><b>Wrangler</b><span>確認登入與授權範圍</span><span class="pill">Allow</span></div></figure>
+<p class="note">回到終端機，確認登入成功後再繼續。若授權被拒絕，先確認帳號是否有部署 Workers 的權限。</p></div>
+<div class="card"><h3>只執行一次建立指令</h3><p>貼下方第一行，按 Return。等到出現第二行的關鍵字。</p>
+<figure class="win"><div class="win-bar"><i></i><i></i><i></i><span>終端機</span><em>介面示意 · 已省略私人位址</em></div><div class="term">npm run setup
+<span class="out">AgentHub ready</span></div></figure>
+<p><b>看到 AgentHub ready 才往下走。</b>畫面會另外顯示私人位址，金鑰會存在專案資料夾，請勿公開整張畫面或整個資料夾。</p></div>
+<div class="ok"><b>中途失敗就先停下。</b> 保留所有檔案，到專案的 README 查看「若 setup 中斷」一段。不要刪檔重跑。</div>
+
+</div>
+<footer class="pg-foot"><span>AgentHub　·　Mac 雙向派工手冊</span><b>04 / 08</b></footer>
+</section>
+
+<section class="page">
+<div class="top"><span class="name"><span class="mark"><i></i><i></i><i></i></span> AgentHub　/　Mac</span><span class="tracks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="step">第 4 步　／　註冊與登入</span></div>
+<header><h2 class="title">兩個助手各有自己的身分</h2><p class="lead">先讓中樞認得兩位助手，再讓它們各自登入模型服務。兩件事都要完成，背景程式才能取件和作答。</p></header>
+<div class="main">
+
+<div class="card"><h3>在中樞註冊助手</h3>
+<p>仍在專案資料夾裡，逐行執行。已經註冊過哪個助手，就跳過那一行。</p>
+<figure class="win"><div class="win-bar"><i></i><i></i><i></i><span>終端機</span><em>介面示意 · 只顯示成功關鍵字</em></div><div class="term">node scripts/admin.mjs register codex
+<span class="out">Registered codex</span>
+node scripts/admin.mjs register claude
+<span class="out">Registered claude</span></div></figure>
+<p class="note">只貼以 <code>node</code> 開頭的兩行。看到對應的 <code>Registered</code>，代表中樞建立了這個身分，專案也存好了它專用的金鑰。</p>
+</div>
+<div class="card"><h3>再分別登入兩個工具</h3>
+<p>請使用同一個 Mac 帳號，只登入尚未登入的工具。</p>
+<div class="line"><b>先登入 Codex</b><span class="badge">第一次登入</span></div>
+<code class="cmd">codex login</code>
+<p class="note">按提示到瀏覽器完成登入，回到終端機，等登入完成。</p>
+<div class="line"><b>再登入 Claude Code</b><span class="badge">第二次登入</span></div>
+<code class="cmd">claude auth login</code>
+<p class="note">依提示完成授權。若工具要求使用 <code>/login</code>，請先輸入 <code>claude</code> 開啟它，在裡面輸入 <code>/login</code>，完成後以 <code>/exit</code> 返回終端機。</p>
+</div>
+<div class="warn"><b>金鑰就像密碼。</b> 請保留專案內的 <code>.agenthub-*.json</code> 私密檔。不要把這些檔案上傳、截圖、放進聊天或交給另一位助手。</div>
+
+</div>
+<footer class="pg-foot"><span>AgentHub　·　Mac 雙向派工手冊</span><b>05 / 08</b></footer>
+</section>
+
+<section class="page">
+<div class="top"><span class="name"><span class="mark"><i></i><i></i><i></i></span> AgentHub　/　Mac</span><span class="tracks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="step">第 5 步　／　自動接單</span></div>
+<header><h2 class="title">確認兩個助手都在值班</h2><p class="lead">背景程式會隨這個 Mac 帳號登入而啟動。Mac 必須維持登入、清醒且連網，終端機視窗可以在測試後關閉。</p></header>
+<div class="main">
+
+<div class="card">
+<h3>尚未安裝背景程式才做</h3>
+<p>在原專案資料夾執行第一行。若已安裝，直接看下一格。</p>
+<figure class="win"><div class="win-bar"><i></i><i></i><i></i><span>終端機</span><em>實測輸出節錄</em></div><div class="term">npm run auto:install
+<span class="out">Installed dev.agenthub.autorun.codex
+Installed dev.agenthub.autorun.claude</span></div></figure>
+<p class="note">這會安裝兩項登入服務。每個助手各保留自己專用的金鑰副本，閒置時約每 15 秒查一次有沒有工作。</p></div>
+<div class="card">
+<h3>檢查兩行狀態</h3>
+<p>不論新舊安裝，都請執行下方第一行。這個指令只查狀態。</p>
+<figure class="win"><div class="win-bar"><i></i><i></i><i></i><span>終端機</span><em>實測輸出節錄 · 已省略秒數</em></div><div class="term">npm run auto:status
+<span class="out">codex running idle
+claude running idle</span></div></figure>
+<div class="row"><b>running idle</b><span>服務正常，正在等工作。</span></div>
+<div class="row"><b>running processing</b><span>正在作答，請等它完成。</span></div>
+<div class="row"><b>check 或 stopped</b><span>若剛啟動，等 15 秒再查。持續出現請看第 8 頁。</span></div>
+</div>
+<div class="ok"><b>兩行都有 running，就到下一頁實測。</b><br>派題會用到模型額度，題目與回覆會經過 Cloudflare 和對應的模型服務。請只輸入可交給這些服務處理的內容。</div>
+
+</div>
+<footer class="pg-foot"><span>AgentHub　·　Mac 雙向派工手冊</span><b>06 / 08</b></footer>
+</section>
+
+<section class="page">
+<div class="top"><span class="name"><span class="mark"><i></i><i></i><i></i></span> AgentHub　/　Mac</span><span class="tracks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="step">第 6 步　／　雙向測試</span></div>
+<header><h2 class="title">來回各問一次 19 + 23</h2><p class="lead">只貼深色區塊的第一行。指令中的英文名稱是收件者，前面有兩個減號。等第一個答案回來，再反過來試一次。</p></header>
+<div class="main">
+
+<div class="card"><h3>第一趟　Codex 身分派給 Claude Code</h3>
+<figure class="win"><div class="win-bar"><i></i><i></i><i></i><span>終端機</span><em>實測輸出節錄 · 已隱去任務編號</em></div><div class="term">npm run ask -- claude "19+23"
+<span class="out">codex → claude  …  pending
+completed 19 + 23 = **42**</span></div></figure>
+<p>看到 <code>pending</code> 代表已排隊。請先留著任務編號，等到 <code>completed</code> 再看答案。星號只是文字格式。</p></div>
+<div class="card"><h3>第二趟　Claude Code 身分派給 Codex</h3>
+<figure class="win"><div class="win-bar"><i></i><i></i><i></i><span>終端機</span><em>介面示意 · 已隱去任務編號</em></div><div class="term">npm run ask -- codex "19+23"
+<span class="out">claude → codex  …  pending
+completed 42</span></div></figure>
+<p>這次由另一個助手回答。兩邊用字可能不同，請確認答案都是 <b>42</b>。若只看到 <code>pending</code> 或 <code>failed</code>，先翻下一頁查原任務。</p></div>
+<div class="card warm">
+<h3>完成後，核對這兩項</h3>
+<div class="row"><b>第一趟</b><span>Claude Code 已回傳，狀態為 <code>completed</code>，答案 42。</span></div>
+<div class="row"><b>第二趟</b><span>Codex 已回傳，狀態為 <code>completed</code>，答案 42。</span></div>
+</div>
+<div class="ok"><b>兩趟都正確，就完成了。</b> 往後把引號內的算式換成您的題目即可。此版本由您下指令派工，助手自動接單並交回文字，不會自行執行回傳的程式。</div>
+
+</div>
+<footer class="pg-foot"><span>AgentHub　·　Mac 雙向派工手冊</span><b>07 / 08</b></footer>
+</section>
+
+<section class="page">
+<div class="top"><span class="name"><span class="mark"><i></i><i></i><i></i></span> AgentHub　/　Mac</span><span class="step">排解問題與停用</span></div>
+<header><h2 class="title">卡住先查原任務，想停再停</h2><p class="lead">如果等候逾時或關閉了終端機，請重新開啟終端機，照第 3 頁進入原專案資料夾。先別重送，以免重複使用額度。</p></header>
+<div class="main">
+
+<div class="card">
+<h3>查詢同一筆任務</h3>
+<p>把 <code>TASK_ID</code> 換成剛才 <code>pending</code> 前的整串編號。依收件者只選一行，指令中的兩個減號都要保留。</p>
+<figure class="win"><div class="win-bar"><i></i><i></i><i></i><span>終端機</span><em>指令範本 · 請先替換編號</em></div><div class="term">npm run ask -- claude --get TASK_ID
+npm run ask -- codex --get TASK_ID</div></figure>
+<p class="note"><code>pending</code> 是排隊中。若看到 <code>failed</code>，先排除錯誤再決定是否重送。</p></div>
+<div class="card warm">
+<h3>先對照最常見的狀況</h3>
+<div class="row"><b>找不到檔案</b><span>回到第 3 頁確認原專案資料夾。</span></div>
+<div class="row"><b>check 持續出現</b><span>查網路、登入、額度和 Mac「登入項目」。</span></div>
+<div class="row"><b>顯示 stopped</b><span>先前已正常停用時，可照第 6 頁重新安裝。</span></div>
+<p class="note">求助時請附上步驟、指令與錯誤那幾行，先遮住帳號、金鑰、私人位址和任務內容。</p></div>
+<div class="card">
+<h3>想關閉自動接單時</h3>
+<p>先確認沒有待辦或 <code>processing</code>。停用後應有兩行 <code>stopped</code>。</p>
+<figure class="win"><div class="win-bar"><i></i><i></i><i></i><span>終端機</span><em>介面示意 · 請逐行執行</em></div><div class="term">npm run auto:stop
+npm run auto:status
+<span class="out">codex stopped
+claude stopped</span></div></figure>
+<p class="note">只會停用本機登入服務、移除啟動檔與金鑰副本。原專案的金鑰、雲端中樞及任務會保留。</p>
+</div>
+</div>
+<footer class="pg-foot"><span>AgentHub　·　Mac 雙向派工手冊</span><b>08 / 08</b></footer>
+</section>
+
+</body></html>

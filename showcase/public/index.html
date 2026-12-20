@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%272%27 y=%272%27 width=%2721%27 height=%2721%27 rx=%276%27 fill=%27%23D97757%27/%3E%3Crect x=%2712%27 y=%2712%27 width=%2718%27 height=%2718%27 rx=%276%27 fill=%27%235E8B6A%27/%3E%3C/svg%3E">
+<title>AgentHub · 讓 Codex 和 Claude Code 互派任務</title>
+<meta name="description" content="看 54 秒安裝教學，下載新手手冊，或玩一局由兩個助手合作製作的原創落塊遊戲《潮汐花園》。">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><a class="word" href="/" aria-label="AgentHub 首頁"><svg width="39" height="36" viewBox="0 0 41 36" fill="none" stroke="#26241F" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h13q5 0 5 5v10q0 5-5 5H12L3 29V8q0-5 4-5Z" fill="#D97757"/><path d="M22 12h11q5 0 5 5v16l-7-5h-9q-5 0-5-5v-6q0-5 5-5Z" fill="#5E8B6A"/><path d="M22 17v5m8-5v5M9 9v5m7-5v3" stroke="#FFFDF8" stroke-width="3"/></svg>AgentHub</a>
+<nav><a href="#learn">看教學</a><a href="/game/">玩遊戲</a><a class="repo" href="https://github.com/DennisWei9898/agenthub-starter">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div>
+<div class="label"><i></i>開源工具　／　Mac 自動接單</div>
+<h1>交給一個 AI，<br>讓另一個<span>接手。</span></h1>
+<p>用自己的私人中樞，讓 Codex 和 Claude Code 互派任務。對方自動接單、回傳結果，您不用守著兩個視窗。</p>
+<div class="buttons"><a class="primary" href="#learn">▶　54 秒看懂</a><a class="secondary" href="/game/">試玩潮汐花園　↗</a></div>
+</div>
+<div class="demo">
+<div class="flow"><b>任務怎麼走？</b><small>互動示意</small></div>
+<svg viewBox="0 0 470 203" role="img" aria-label="橘色與綠色機器人透過中間的雲端信箱互派任務">
+<defs>
+<g id="bot" stroke="#26241F" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="24" y="80" width="18" height="29" rx="7"/><rect x="58" y="80" width="18" height="29" rx="7"/>
+<rect x="20" y="61" width="60" height="36" rx="12"/><circle cx="50" cy="88" r="4" fill="#FFFDF8"/>
+<rect x="-8" y="28" width="116" height="30" rx="12"/><rect width="100" height="76" rx="24"/>
+<rect x="10" y="10" width="80" height="56" rx="16" fill="#FFFDF8" stroke="none"/>
+<path d="M32 30v9M68 30v9" stroke-width="7"/><path d="M43 43q7 9 14 0" fill="none"/>
+<path d="M22 47h7M71 47h7" stroke="#F8E6DA" stroke-width="6"/></g>
+<g id="envelope" stroke="#26241F" stroke-width="2.8" stroke-linejoin="round"><rect x="-20" y="-14" width="40" height="28" rx="4"/><path d="M-19-12 0 1 19-12" fill="#FFFDF8"/></g>
+</defs>
+<path d="M101 80h268" stroke="#BE5C39" stroke-width="2.5" stroke-dasharray="5 6"/>
+<path d="M201 111c-35-6-29-52 3-53 9-46 70-42 72 6 34 4 30 45 5 47Z" fill="#FFFDF8" stroke="#26241F" stroke-width="3"/>
+<rect x="212" y="65" width="46" height="10" rx="5" fill="#26241F"/>
+<g stroke="#26241F" stroke-width="3.4"><g fill="#D97757" transform="translate(31 43)"><path d="M50 9v-23"/><circle cx="50" cy="-17" r="7"/><use href="#bot"/></g>
+<g fill="#5E8B6A" transform="translate(339 43)"><path d="M30 7V-9M70 7V-9"/><circle cx="30" cy="-12" r="6"/><circle cx="70" cy="-12" r="6"/><use href="#bot"/></g></g>
+<use id="letter" href="#envelope" x="235" y="70" fill="#D97757"/>
+<g font-size="17" text-anchor="middle" font-weight="700" fill="#26241F"><text x="81" y="184">Codex</text><text x="235" y="142">AgentHub</text><text x="389" y="184">Claude Code</text></g>
+</svg>
+<div class="trial"><span id="status" role="status">請對方算出 19 ＋ 23</span><button id="send" type="button">送出示範 →</button></div>
+<small>只在瀏覽器模擬流程，不會連到任何私人信箱。</small>
+</div>
+</section>
+<section class="work" id="learn">
+<article class="movie"><video controls playsinline preload="metadata" poster="/poster.jpg" src="/agenthub-quickstart.mp4" aria-label="54 秒看懂 AgentHub，含畫面字幕"></video>
+<div><div class="label">01　安裝教學</div><h2>從下載到<br>第一筆回覆</h2><p>六個步驟，先看流程，再跟著圖文手冊操作。已經建立中樞的您可跳過首次部署。</p>
+<a class="text" href="/agenthub-quickstart.mp4">開啟短片 ↗</a><br><a class="text" href="/agenthub-guide.pdf">新手圖解 PDF ↗</a></div></article>
+<article class="game"><a href="/game/" aria-label="前往潮汐花園遊戲"><img src="/game.jpg" alt="海底花園與彩色海種" width="1280" height="820"></a>
+<div class="label">02　合作作品</div><h2>潮汐花園</h2><p>同色海種相連四顆就會綻放。按下開始，再按空白鍵或「直落」，試試第一手拿到 40 分。</p>
+<a class="text" href="/game/">免登入，直接玩 ↗</a></article>
+</section>
+<section class="run"><div><div class="label">03　自己架設</div><h2>把中樞放在您自己的帳號</h2><p>Cloudflare 負責收發。Mac 登入、清醒、連網時，才會執行任務。請保管好金鑰，模型和雲端服務會使用各自的額度。</p></div>
+<div class="buttons"><a class="primary" href="https://github.com/DennisWei9898/agenthub-starter">取得原始碼 ↗</a><a class="secondary" href="https://deploy.workers.cloudflare.com/?url=https://github.com/DennisWei9898/agenthub-starter">部署到 Cloudflare ↗</a></div></section>
+</main>
+<footer><b>AgentHub</b><span>公開展示站　／　不提供私人中樞存取</span></footer>
+<script src="/demo.js"></script>
+</body></html>

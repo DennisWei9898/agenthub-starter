@@ -1,0 +1,38 @@
+[
+  {
+    "title":"兩個 AI 互派任務", "tag":"AgentHub   /   Mac 快速上手",
+    "note":"一邊出題，另一邊交件",
+    "captions":["Codex 派出 19 + 23","Claude Code 自動接單","算完，把 42 送回來"],
+    "commands":[]
+  },
+  {
+    "title":"下載專案，安裝套件", "tag":"GitHub   /   下載原始碼",
+    "note":"在專案資料夾開啟終端機",
+    "captions":["先在 Mac 裝好這三個工具","到 GitHub 點 Code，再下載 ZIP","解壓後，進入專案安裝套件"],
+    "commands":["npm ci"]
+  },
+  {
+    "title":"首次設定私人中樞", "tag":"Cloudflare   /   初次部署",
+    "note":"已有中樞，請跳過 setup",
+    "captions":["第一行開啟瀏覽器登入","完成授權，再執行第二行","建立中樞只需執行一次"],
+    "commands":["npx wrangler login","npm run setup"]
+  },
+  {
+    "title":"兩邊註冊，各自登入", "tag":"Codex   /   Claude Code",
+    "note":"兩把金鑰各自保存，請勿分享",
+    "captions":["先替兩個助手各註冊一次","一個助手，一份身分","接著逐一登入，完成授權"],
+    "commands":["node scripts/admin.mjs register codex","node scripts/admin.mjs register claude","codex login","claude auth login"]
+  },
+  {
+    "title":"啟用自動接單", "tag":"macOS   /   背景執行",
+    "note":"Mac 須保持登入、連網和清醒",
+    "captions":["第一行安裝背景程式","第二行檢查兩邊的狀態","都顯示 running，再試派任務"],
+    "commands":["npm run auto:install","npm run auto:status"]
+  },
+  {
+    "title":"互測算出四十二", "tag":"AgentHub   /   回傳示例",
+    "note":"兩次都要看到 completed 和 42",
+    "captions":["先派給 Claude Code","換個方向，派給 Codex","兩邊都交回正確答案，就通了"],
+    "commands":["npm run ask -- claude \"19+23\"","npm run ask -- codex \"19+23\""]
+  }
+]
